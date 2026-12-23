@@ -55,17 +55,18 @@ enum Key {
     Position(u32),
 }
 
+/// Numbered from 101 to stay clear of the asset contract's own error numbers.
 #[contracterror]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, PartialOrd, Ord)]
 #[repr(u32)]
 pub enum Error {
-    NotFound = 1,
-    NotOpen = 2,
-    BadAmount = 3,
-    NoPrice = 4,
-    BorrowsTooMuch = 5,
+    NotFound = 101,
+    NotOpen = 102,
+    BadAmount = 103,
+    NoPrice = 104,
+    BorrowsTooMuch = 105,
     /// The posted price still covers the debt, so the loan can't be closed.
-    Healthy = 6,
+    Healthy = 106,
 }
 
 #[contractevent]

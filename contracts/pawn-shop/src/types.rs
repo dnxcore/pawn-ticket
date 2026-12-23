@@ -70,32 +70,34 @@ pub struct Offer {
     pub terms: Terms,
 }
 
+/// The numbers start at 101 because Stellar's own asset contract uses the low ones. A payment that fails
+/// inside this contract keeps the asset contract's number, so the two must never be confused.
 #[contracterror]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, PartialOrd, Ord)]
 #[repr(u32)]
 pub enum Error {
     /// No pawn has this number.
-    PawnNotFound = 1,
+    PawnNotFound = 101,
     /// No such offer, or it was withdrawn or accepted.
-    OfferNotFound = 2,
+    OfferNotFound = 102,
     /// The pawn isn't in the state this action needs.
-    WrongState = 3,
+    WrongState = 103,
     /// Amounts must be above zero, and a fee can't be negative.
-    BadAmount = 4,
+    BadAmount = 104,
     /// The loan must last between one minute and 366 days.
-    BadTerm = 5,
+    BadTerm = 105,
     /// The offer's good-until time has passed.
-    OfferExpired = 6,
+    OfferExpired = 106,
     /// The due date has passed, so the loan can't be repaid.
-    PastDue = 7,
+    PastDue = 107,
     /// The due date hasn't passed, so the token can't be claimed.
-    NotYetDue = 8,
+    NotYetDue = 108,
     /// The ticket isn't for sale.
-    NotForSale = 9,
+    NotForSale = 109,
     /// The asking price is not the price the buyer agreed to.
-    PriceChanged = 10,
+    PriceChanged = 110,
     /// There is no repayment waiting.
-    NothingToCollect = 11,
+    NothingToCollect = 111,
     /// The shop's own cash token can't be pawned.
-    CashNotAccepted = 12,
+    CashNotAccepted = 112,
 }
