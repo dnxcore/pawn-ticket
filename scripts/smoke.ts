@@ -36,6 +36,7 @@ const forfeited = await lendForOneMinute();
 await sideBySide();
 await soldTicket();
 await holderWhoCannotBePaid();
+await rushHour();
 await forfeit(forfeited);
 
 saveJson(`${network.name}-evidence.json`, evidence);
@@ -66,17 +67,20 @@ async function soldTicket() {
   const log = story('Sold ticket');
   const id = await lend(log, 7n * 24n * 3600n);
   const price = 61n * UNIT;
-  log('Lender asks $61', (await send(as.lender.shop.set_ticket_price({ id, ask: price }))).hash);
+  log(
+    'Lender asks $61',
+    (await send(() => as.lender.shop.set_ticket_price({ id, ask: price }))).hash,
+  );
 
   const [seller, holder] = [lender.address, buyer.address];
   const sellerBefore = await dollarsOf(as.lender, seller);
   const buyerBefore = await dollarsOf(as.lender, holder);
-  const sale = await send(asBuyer.shop.buy_ticket({ buyer: holder, id, price }));
+  const sale = await send(() => asBuyer.shop.buy_ticket({ buyer: holder, id, price }));
   log('Buyer pays $61 and becomes the holder, in one transaction', sale.hash);
   assert.equal(loanOf(await pawn(id)).holder, holder);
   assert.equal(await dollarsOf(as.lender, seller), sellerBefore + price);
 
-  log('Borrower repays $62 to the buyer', (await send(as.borrower.shop.repay({ id }))).hash);
+  log('Borrower repays $62 to the buyer', (await send(() => as.borrower.shop.repay({ id }))).hash);
   assert.equal(await dollarsOf(as.lender, holder), buyerBefore + 1n * UNIT);
   assert.equal(await dollarsOf(as.lender, seller), sellerBefore + price);
 }
@@ -86,11 +90,11 @@ async function holderWhoCannotBePaid() {
   const log = story('Holder who refuses the money');
   const id = await lend(log, 7n * 24n * 3600n);
   const amount = await dollarsOf(as.lender, lender.address);
-  const away = as.lender.cash.transfer({ from: lender.address, to: buyer.address, amount });
+  const away = () => as.lender.cash.transfer({ from: lender.address, to: buyer.address, amount });
   log('Lender empties their account', (await send(away)).hash);
   log('Lender removes their dollar trustline', await removeTrustline());
 
-  const repaid = await send(as.borrower.shop.repay({ id }));
+  const repaid = await send(() => as.borrower.shop.repay({ id }));
   log('Borrower repays anyway and gets the token back', repaid.hash);
   const { state } = await pawn(id);
   assert.equal(state.tag, 'Repaid');
@@ -98,8 +102,28 @@ async function holderWhoCannotBePaid() {
 
   log('Lender adds the trustline again', (await drip()).hash);
   const before = await dollarsOf(as.lender, lender.address);
-  log('Lender collects the waiting $62', (await send(as.lender.shop.collect({ id }))).hash);
+  log('Lender collects the waiting $62', (await send(() => as.lender.shop.collect({ id }))).hash);
   assert.equal(await dollarsOf(as.lender, lender.address), before + 62n * UNIT);
+}
+
+/** Four people pawn at the same moment and want the same next number. Each still gets their own. */
+async function rushHour() {
+  const log = story('Everyone at once');
+  const everyone = [
+    { who: borrower, on: as.borrower },
+    { who: lender, on: as.lender },
+    { who: buyer, on: asBuyer },
+    { who: bot, on: as.bot },
+  ];
+  const opened = await Promise.all(
+    everyone.map(({ who, on }) =>
+      send(() =>
+        on.shop.open({ borrower: who.address, token: deployment.fundToken, amount: UNIT }),
+      ),
+    ),
+  );
+  for (const { hash, value } of opened) log(`Pawn number ${value} opened`, hash);
+  assert.equal(new Set(opened.map(({ value }) => value)).size, everyone.length);
 }
 
 async function lendForOneMinute() {
@@ -113,16 +137,16 @@ async function forfeit(id: number) {
   const tokens = await tokensOf(as.lender, lender.address);
   while (BigInt(await ledgerTime()) <= due) await sleep(2000);
 
-  const late = await send(as.borrower.shop.repay({ id })).catch((error) => error);
+  const late = await send(() => as.borrower.shop.repay({ id })).catch((error) => error);
   assert.match(String(late), /due date has passed/, 'repaying late must be refused');
-  log('Lender claims the token', (await send(as.lender.shop.claim({ id }))).hash);
+  log('Lender claims the token', (await send(() => as.lender.shop.claim({ id }))).hash);
   assert.equal(await tokensOf(as.lender, lender.address), tokens + UNIT);
   assert.equal((await pawn(id)).state.tag, 'Forfeited');
 }
 
 /** The borrower pawns 1 token and takes $60 from the lender, for a $2 fee. */
 async function lend(log: compare.Log, term: bigint): Promise<number> {
-  const opened = await send(
+  const opened = await send(() =>
     as.borrower.shop.open({
       borrower: borrower.address,
       token: deployment.fundToken,
@@ -133,9 +157,9 @@ async function lend(log: compare.Log, term: bigint): Promise<number> {
   const id = opened.value;
   const good_until = BigInt(Math.floor(Date.now() / 1000) + 3600);
   const terms = { principal: 60n * UNIT, fee: 2n * UNIT, term, good_until };
-  const offer = await send(as.lender.shop.make_offer({ lender: lender.address, id, terms }));
+  const offer = await send(() => as.lender.shop.make_offer({ lender: lender.address, id, terms }));
   log(`Lender offers $60 for ${term} seconds, for a $2 fee`, offer.hash);
-  const accepted = await send(as.borrower.shop.accept({ id, n: offer.value }));
+  const accepted = await send(() => as.borrower.shop.accept({ id, n: offer.value }));
   log('Borrower accepts', accepted.hash);
   return id;
 }
@@ -160,7 +184,7 @@ async function removeTrustline(): Promise<string> {
 }
 
 function drip() {
-  return send(as.lender.faucet.drip({ to: lender.address }));
+  return send(() => as.lender.faucet.drip({ to: lender.address }));
 }
 
 async function ledgerTime(): Promise<string> {

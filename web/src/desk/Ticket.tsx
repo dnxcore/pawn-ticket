@@ -53,7 +53,9 @@ export function Ticket({ listing, deployment, me, now, busy, act }: Props) {
         {can.has('cancel') && (
           <button
             disabled={busy}
-            onClick={() => act('Take the token back', ({ shop }) => send(shop.cancel({ id })))}
+            onClick={() =>
+              act('Take the token back', ({ shop }) => send(() => shop.cancel({ id })))
+            }
           >
             Take the token back
           </button>
@@ -62,7 +64,7 @@ export function Ticket({ listing, deployment, me, now, busy, act }: Props) {
           <button
             className="primary"
             disabled={busy}
-            onClick={() => act('Repay the loan', ({ shop }) => send(shop.repay({ id })))}
+            onClick={() => act('Repay the loan', ({ shop }) => send(() => shop.repay({ id })))}
           >
             Repay {formatDollars(loan.principal + loan.fee)}
           </button>
@@ -71,7 +73,7 @@ export function Ticket({ listing, deployment, me, now, busy, act }: Props) {
           <button
             className="primary"
             disabled={busy}
-            onClick={() => act('Claim the token', ({ shop }) => send(shop.claim({ id })))}
+            onClick={() => act('Claim the token', ({ shop }) => send(() => shop.claim({ id })))}
           >
             Claim the token
           </button>
@@ -80,7 +82,9 @@ export function Ticket({ listing, deployment, me, now, busy, act }: Props) {
           <button
             className="primary"
             disabled={busy}
-            onClick={() => act('Collect the repayment', ({ shop }) => send(shop.collect({ id })))}
+            onClick={() =>
+              act('Collect the repayment', ({ shop }) => send(() => shop.collect({ id })))
+            }
           >
             Collect {formatDollars(loan.uncollected)}
           </button>
@@ -133,7 +137,7 @@ function BuyButton(props: { id: number; loan: Loan; ask: bigint; busy: boolean; 
         disabled={busy}
         onClick={() =>
           act('Buy the ticket', ({ shop }, buyer) =>
-            send(shop.buy_ticket({ buyer, id, price: ask })),
+            send(() => shop.buy_ticket({ buyer, id, price: ask })),
           )
         }
       >
@@ -168,7 +172,9 @@ function Offers({ listing, me, now, busy, act }: Omit<Props, 'deployment'>) {
               <button
                 className="primary"
                 disabled={busy}
-                onClick={() => act('Accept the offer', ({ shop }) => send(shop.accept({ id, n })))}
+                onClick={() =>
+                  act('Accept the offer', ({ shop }) => send(() => shop.accept({ id, n })))
+                }
               >
                 Accept
               </button>
@@ -177,7 +183,9 @@ function Offers({ listing, me, now, busy, act }: Omit<Props, 'deployment'>) {
               <button
                 disabled={busy}
                 onClick={() =>
-                  act('Withdraw the offer', ({ shop }) => send(shop.withdraw_offer({ id, n })))
+                  act('Withdraw the offer', ({ shop }) =>
+                    send(() => shop.withdraw_offer({ id, n })),
+                  )
                 }
               >
                 Withdraw

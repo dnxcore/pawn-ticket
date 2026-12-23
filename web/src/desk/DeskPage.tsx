@@ -73,7 +73,7 @@ export function DeskPage({ deployment }: { deployment: Deployment }) {
   const getTokens = () =>
     act('Get test tokens', async ({ faucet }, to) => {
       await fundAccount(to, deployment.network);
-      return send(faucet.drip({ to }));
+      return send(() => faucet.drip({ to }));
     });
 
   const shown = listings?.filter((listing) => isOn(shelf, listing, me.address));

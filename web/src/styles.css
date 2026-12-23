@@ -31,6 +31,7 @@ h1,
 h2,
 h3 {
   font-family: var(--slab);
+  font-variant-numeric: lining-nums;
   line-height: 1.15;
   margin: 0;
 }

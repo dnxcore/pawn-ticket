@@ -10,6 +10,7 @@ export default defineConfig({
   retries: 0,
   use: {
     baseURL: 'http://localhost:5199',
+    actionTimeout: 60_000,
     trace: 'retain-on-failure',
     launchOptions: process.env.CHROMIUM_EXECUTABLE
       ? { executablePath: process.env.CHROMIUM_EXECUTABLE }

@@ -62,7 +62,7 @@ test('a loan nobody repays ends with the lender holding the token', async ({ pag
 
   await be(page, 'Lender');
   await shelf(page, 'Offers wanted');
-  await ticket.getByLabel('For', { exact: true }).selectOption('2 min');
+  await ticket.getByRole('combobox', { name: /^For/ }).selectOption('2 min');
   await ticket.getByRole('button', { name: 'Make offer' }).click();
   await done(page, 'make an offer');
   await be(page, 'Borrower');

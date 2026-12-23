@@ -47,7 +47,7 @@ for (const token of [fundToken, cashToken]) {
   const client = await contract.Client.from<TokenAdmin>(
     options(token, testAccount(issuer, network)),
   );
-  await send(client.set_admin({ new_admin: faucetMock }));
+  await send(() => client.set_admin({ new_admin: faucetMock }));
 }
 
 const deployment: Deployment = {

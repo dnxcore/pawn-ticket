@@ -14,6 +14,6 @@ export async function connectFunded(deployment: Deployment, account: Account): P
     balanceOf(contracts.fund, id),
     balanceOf(contracts.cash, id),
   ]);
-  if (fund < 2n * UNIT || cash < 500n * UNIT) await send(contracts.faucet.drip({ to: id }));
+  if (fund < 2n * UNIT || cash < 500n * UNIT) await send(() => contracts.faucet.drip({ to: id }));
   return contracts;
 }

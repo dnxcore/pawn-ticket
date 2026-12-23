@@ -62,39 +62,41 @@ export async function openBothLoans(
   const token = deployment.fundToken;
 
   const [price, pool] = await Promise.all([
-    send(as.bot.loans.post_price({ feed: bot, price: FAIR_PRICE })),
-    send(as.lender.cash.transfer({ from: lender, to: deployment.priceLoanMock, amount: LOAN })),
+    send(() => as.bot.loans.post_price({ feed: bot, price: FAIR_PRICE })),
+    send(() =>
+      as.lender.cash.transfer({ from: lender, to: deployment.priceLoanMock, amount: LOAN }),
+    ),
   ]);
   log('Price feed posts $100', price.hash);
   log('Lender puts $60 into the ordinary loan contract', pool.hash);
 
-  const loan = await send(
+  const loan = await send(() =>
     as.borrower.loans.open({ borrower, feed: bot, token, collateral: TOKENS, debt: LOAN }),
   );
   log('Borrower takes the ordinary loan', loan.hash);
 
-  const pawn = await send(as.borrower.shop.open({ borrower, token, amount: TOKENS }));
+  const pawn = await send(() => as.borrower.shop.open({ borrower, token, amount: TOKENS }));
   log('Borrower pawns the same amount of the token', pawn.hash);
   const good_until = BigInt(Math.floor(Date.now() / 1000)) + HOUR;
   const terms = { principal: LOAN, fee: FEE, term: WEEK, good_until };
-  const offer = await send(as.lender.shop.make_offer({ lender, id: pawn.value, terms }));
+  const offer = await send(() => as.lender.shop.make_offer({ lender, id: pawn.value, terms }));
   log('Lender offers $60 for 7 days, for a $2 fee', offer.hash);
-  const accepted = await send(as.borrower.shop.accept({ id: pawn.value, n: offer.value }));
+  const accepted = await send(() => as.borrower.shop.accept({ id: pawn.value, n: offer.value }));
   log('Borrower accepts and gets the $60', accepted.hash);
   return { loanId: loan.value, pawnId: pawn.value };
 }
 
 export async function postPrice(accounts: Cast<Account>, as: Cast<Contracts>, price: bigint) {
-  return send(as.bot.loans.post_price({ feed: accounts.bot.address, price }));
+  return send(() => as.bot.loans.post_price({ feed: accounts.bot.address, price }));
 }
 
 /** Closes the ordinary loan, which the contract allows only because of the posted price. */
 export async function closeOrdinaryLoan(accounts: Cast<Account>, as: Cast<Contracts>, run: Run) {
-  return send(as.bot.loans.liquidate({ liquidator: accounts.bot.address, id: run.loanId }));
+  return send(() => as.bot.loans.liquidate({ liquidator: accounts.bot.address, id: run.loanId }));
 }
 
 export async function repayPawn(as: Cast<Contracts>, run: Run) {
-  return send(as.borrower.shop.repay({ id: run.pawnId }));
+  return send(() => as.borrower.shop.repay({ id: run.pawnId }));
 }
 
 export async function look(contracts: Contracts, run: Run): Promise<Snapshot> {

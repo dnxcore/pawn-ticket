@@ -20,7 +20,7 @@ export function PawnForm({ deployment, busy, act }: FormProps & { deployment: De
     event.preventDefault();
     if (!amount) return;
     void act('Pawn your token', ({ shop }, borrower) =>
-      send(shop.open({ borrower, token: deployment.fundToken, amount })),
+      send(() => shop.open({ borrower, token: deployment.fundToken, amount })),
     );
   };
   return (
@@ -48,7 +48,9 @@ export function OfferForm({ id, busy, act }: FormProps & { id: number }) {
     if (!principal || fee === undefined) return;
     const good_until = BigInt(Math.floor(Date.now() / 1000) + goodFor);
     const terms = { principal, fee, term: BigInt(term), good_until };
-    void act('Make an offer', ({ shop }, lender) => send(shop.make_offer({ lender, id, terms })));
+    void act('Make an offer', ({ shop }, lender) =>
+      send(() => shop.make_offer({ lender, id, terms })),
+    );
   };
   return (
     <form className="form offer" onSubmit={submit}>
@@ -86,7 +88,7 @@ export function AskForm({ id, ask, busy, act }: FormProps & { id: number; ask: b
         disabled={busy}
         onClick={() =>
           act('Take the ticket off sale', ({ shop }) =>
-            send(shop.set_ticket_price({ id, ask: null })),
+            send(() => shop.set_ticket_price({ id, ask: null })),
           )
         }
       >
@@ -98,7 +100,7 @@ export function AskForm({ id, ask, busy, act }: FormProps & { id: number; ask: b
     event.preventDefault();
     if (!price) return;
     void act('Put the ticket up for sale', ({ shop }) =>
-      send(shop.set_ticket_price({ id, ask: price })),
+      send(() => shop.set_ticket_price({ id, ask: price })),
     );
   };
   return (

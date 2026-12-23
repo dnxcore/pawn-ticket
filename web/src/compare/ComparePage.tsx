@@ -187,7 +187,7 @@ function hint(seen: Snapshot | undefined): string {
     return 'Takes about a minute. You need no wallet: the page makes its own test accounts.';
   if (!isClosed(seen)) return 'Both loans are healthy. The page plays the price feed and the bot.';
   if (seen.pawn.state.tag !== 'Repaid') return 'The pawn loan is exactly as it was.';
-  return 'Done. One borrower lost the token, the other has it back.';
+  return 'Done. The ordinary loan cost the borrower the token. The pawn loan gave it back.';
 }
 
 function Price({ value }: { value: bigint | undefined }) {
