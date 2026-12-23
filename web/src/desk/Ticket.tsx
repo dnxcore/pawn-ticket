@@ -90,7 +90,7 @@ export function Ticket({ listing, deployment, me, now, busy, act }: Props) {
           </button>
         )}
         {can.has('buy-ticket') && loan?.ask && (
-          <BuyButton id={id} loan={loan} ask={loan.ask} busy={busy} act={act} />
+          <BuyButton id={id} loan={loan} ask={loan.ask} now={now} busy={busy} act={act} />
         )}
         {can.has('price-ticket') && loan && (
           <AskForm id={id} ask={loan.ask} busy={busy} act={act} />
@@ -123,14 +123,17 @@ function LoanRows({ loan, active, now, who }: LoanRowsProps) {
   );
 }
 
-function BuyButton(props: { id: number; loan: Loan; ask: bigint; busy: boolean; act: Act }) {
-  const { id, loan, ask, busy, act } = props;
+type BuyProps = Pick<Props, 'now' | 'busy' | 'act'> & { id: number; loan: Loan; ask: bigint };
+
+function BuyButton({ id, loan, ask, now, busy, act }: BuyProps) {
   const back = loan.principal + loan.fee;
   return (
     <>
       <p className="hint">
-        Pay {formatDollars(ask)} now. Get {formatDollars(back)} if the borrower repays, or the token
-        if they don't.
+        Pay {formatDollars(ask)} now.{' '}
+        {isPastDue(loan, now)
+          ? 'Nobody repaid in time, so you can claim the token straight away.'
+          : `Get ${formatDollars(back)} if the borrower repays, or the token if they don't.`}
       </p>
       <button
         className="primary"
