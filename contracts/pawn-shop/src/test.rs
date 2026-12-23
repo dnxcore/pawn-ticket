@@ -301,6 +301,7 @@ fn a_ticket_sells_only_at_the_price_the_buyer_agreed_to() {
     s.shop.set_ticket_price(&id, &Some(61 * DOLLAR));
     s.shop.set_ticket_price(&id, &Some(90 * DOLLAR));
     assert_eq!(buy(61 * DOLLAR), Err(Ok(Error::PriceChanged)));
+    assert_eq!(buy(91 * DOLLAR), Err(Ok(Error::PriceChanged)));
 
     s.shop.set_ticket_price(&id, &None);
     assert_eq!(buy(90 * DOLLAR), Err(Ok(Error::NotForSale)));
