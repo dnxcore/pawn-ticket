@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { NETWORKS, type Deployment, type Network } from '../web/src/chain/network.ts';
 
 const file = (name: string) => new URL(`../deployments/${name}`, import.meta.url);
@@ -18,5 +18,6 @@ export function loadDeployment(network: Network): Deployment {
 }
 
 export function saveJson(name: string, value: unknown): void {
+  mkdirSync(file('.'), { recursive: true });
   writeFileSync(file(name), JSON.stringify(value, null, 2) + '\n');
 }

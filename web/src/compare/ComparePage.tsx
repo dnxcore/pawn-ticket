@@ -102,6 +102,7 @@ export function ComparePage({ deployment }: { deployment: Deployment }) {
 
   const startOver = () => {
     forget(deployment, 'run');
+    cast.current = undefined; // connecting again tops the test accounts up for another run
     setSaved(undefined);
     setSeen(undefined);
     setLog([]);
