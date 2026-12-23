@@ -7,3 +7,6 @@ dist/
 *.log
 test_snapshots/
 .DS_Store
+deployments/local*.json
+test-results/
+playwright-report/

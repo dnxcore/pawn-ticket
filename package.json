@@ -1,0 +1,46 @@
+{
+  "name": "pawn-ticket",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Borrow against a fund token until a fixed date. No price can take the token early.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "vite web --open",
+    "demo:local": "node scripts/demo-local.ts",
+    "build": "tsc && vite build web",
+    "contracts:build": "stellar contract build",
+    "contracts:test": "cargo test --workspace",
+    "deploy": "node scripts/deploy.ts",
+    "smoke": "node scripts/smoke.ts",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "check": "tsc && prettier --check ."
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "5.3.1",
+    "@fontsource/zilla-slab": "5.3.1",
+    "@stellar/freighter-api": "6.0.0",
+    "@stellar/stellar-sdk": "17.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "axios": "1.23.0",
+    "semver": "^7.8.6"
+  }
+}
