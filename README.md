@@ -32,8 +32,12 @@ On the other side, a lender who would be content to own that token at the price 
 
 ### Why this is worth building
 
-- **Bad prices do close healthy loans.** In March 2026 an oracle reported a rate about 2.85% low and
-  [34 Aave accounts were liquidated](https://cryptonews.net/news/defi/32544311/), about $26 to 27 million.
+- **Bad prices do close healthy loans.** In March 2026 a misconfigured Aave oracle put an exchange rate
+  about 2.85% low. 34 accounts that were close to their limit, but inside it, were pushed over and
+  liquidated, about $26 million in all
+  ([post-mortem by Chaos Labs, which ran the oracle](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269)).
+  Aave's DAO was then asked to [refund those users](https://governance.aave.com/t/direct-to-aip-wsteth-capo-oracle-incident-user-reimbursement/24275),
+  and replies there report that the money was paid.
   In September 2026 a faulty price feed set off 47 liquidations on Vesu in under two minutes, hitting
   42 borrower wallets and seizing about $3.1 million of collateral. The
   [oracle provider's own post-mortem](https://www.pragma.build/updates/vesu-incident) says those positions
