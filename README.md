@@ -29,7 +29,7 @@ On the other side, a lender who would be content to own that token at the price 
 
 ### Why this is worth building
 
-- **Bad prices do close healthy loans.** In March 2026 a price feed read about 2.85% low and
+- **Bad prices do close healthy loans.** In March 2026 an oracle reported a rate about 2.85% low and
   [34 Aave accounts were liquidated](https://cryptonews.net/news/defi/32544311/), about $26 to 27 million.
   In September 2026 two minutes of wrong prices
   [closed 47 positions on Vesu](https://bitcoinsnews.com/a-two-minute-bad-price-feed-wiped-out-3-million-usd-in-defi-loans-inside-the-vesu-oracle-incident-on-starknet-93805),
@@ -142,7 +142,30 @@ There are no secrets to set. One optional variable: `VITE_NETWORK` picks `testne
 
 ## Contract addresses
 
-TBD-post-build:testnet-addresses
+On Stellar testnet, deployed on 24 December 2026.
+
+| Contract | Address |
+|---|---|
+| Pawn shop (the product) | [`CDSGXUPWROCIFIPMOXJF5WUQNST3J545EGN6LXLYSLFCZTZG4U2CG533`](https://stellar.expert/explorer/testnet/contract/CDSGXUPWROCIFIPMOXJF5WUQNST3J545EGN6LXLYSLFCZTZG4U2CG533) |
+| Ordinary price-based loan (mock) | [`CCJYCL3X2VVL6CHUHRQAAEJOPAD422P5HUI3RM3XTFK4VF33PAG22OE6`](https://stellar.expert/explorer/testnet/contract/CCJYCL3X2VVL6CHUHRQAAEJOPAD422P5HUI3RM3XTFK4VF33PAG22OE6) |
+| Faucet (mock) | [`CD5J36QK5RLVXE7VYNZXXLE6AWFMRNPDG5UHOKOX2TCXEEYLJ7NCSXP2`](https://stellar.expert/explorer/testnet/contract/CD5J36QK5RLVXE7VYNZXXLE6AWFMRNPDG5UHOKOX2TCXEEYLJ7NCSXP2) |
+| FUND token (test asset) | [`CA3EL45B44ODDXIWUAF2H3N36EVNSFB2E7CF5J6TPDKWJAYQDFJ47WH5`](https://stellar.expert/explorer/testnet/contract/CA3EL45B44ODDXIWUAF2H3N36EVNSFB2E7CF5J6TPDKWJAYQDFJ47WH5) |
+| TESTUSD token (test asset) | [`CCLVGET5T33OE2FFT75Q2JFMNEAIGJAAAQKSV32YBLYYFGTNK5XAXXHW`](https://stellar.expert/explorer/testnet/contract/CCLVGET5T33OE2FFT75Q2JFMNEAIGJAAAQKSV32YBLYYFGTNK5XAXXHW) |
+
+Real transactions to look up:
+
+| What happened | Transaction |
+|---|---|
+| A price of $60 is posted | [`29960ec96f`](https://stellar.expert/explorer/testnet/tx/29960ec96fff2b70ee3705e5c4fd62f49c4f62ea21ee4f7badc61fa8806ca072) |
+| The ordinary loan is closed out | [`9ca3b2d682`](https://stellar.expert/explorer/testnet/tx/9ca3b2d6821bdffc87eebd1ee4a893336815e1dea764f8ad696ab2a1b67988ac) |
+| The pawn loan is repaid afterwards | [`355473c561`](https://stellar.expert/explorer/testnet/tx/355473c561d343fed33a8fb8e2d769d2b254f205c1b71fa84021ee6dd6f01ca0) |
+| A ticket is sold: payment and owner change together | [`50dae8c88c`](https://stellar.expert/explorer/testnet/tx/50dae8c88c92c23ed40b6e4ff42d78b592b27fcaac8686a811bf1b2eec82192d) |
+| The borrower repays the new owner | [`27eddceba7`](https://stellar.expert/explorer/testnet/tx/27eddceba77b1fe86086e4c198d46b58f13f931570509eae1b7567135ecb4ffc) |
+| Repayment goes through although the holder can't receive it | [`bcc438aa89`](https://stellar.expert/explorer/testnet/tx/bcc438aa895847393c1e231df42235a6b2d405be99b162fe24908942b8080d6e) |
+| The holder collects it later | [`2827a5ad9a`](https://stellar.expert/explorer/testnet/tx/2827a5ad9ad778633518837f15bb56b0e731f8999b02759ec004bb9e43a9e0c8) |
+| Nobody repays: the holder takes the token | [`454e155c84`](https://stellar.expert/explorer/testnet/tx/454e155c84c9416d683e77ceabda722e87a94e4ada6cc42355a8cc8ea70028dd) |
+
+All 32 transactions of that run are in [`deployments/testnet-evidence.json`](deployments/testnet-evidence.json). Calls the contract refuses, such as repaying late, are stopped before they reach the ledger, so they have no transaction.
 
 ## Roadmap
 
