@@ -5,8 +5,11 @@ Borrow against a fund token until a fixed date. No price can take the token earl
 
 ## Demo
 
-TBD-post-build:demo-video
-TBD-post-build:live-link
+https://github.com/user-attachments/assets/e1413be1-9e4d-446a-a490-583b8ae4b8a2
+
+Narrated by a synthetic voice; the waiting between testnet steps is cut out.
+
+**Live:** https://dnxcore.github.io/pawn-ticket/ (Stellar testnet, no wallet needed to try it)
 
 ![One wrong price: the ordinary loan is closed out, the pawn loan is untouched](docs/side-by-side.png)
 
