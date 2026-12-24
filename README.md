@@ -34,9 +34,11 @@ On the other side, a lender who would be content to own that token at the price 
 
 - **Bad prices do close healthy loans.** In March 2026 an oracle reported a rate about 2.85% low and
   [34 Aave accounts were liquidated](https://cryptonews.net/news/defi/32544311/), about $26 to 27 million.
-  In September 2026 two minutes of wrong prices
-  [closed 47 positions on Vesu](https://bitcoinsnews.com/a-two-minute-bad-price-feed-wiped-out-3-million-usd-in-defi-loans-inside-the-vesu-oracle-incident-on-starknet-93805),
-  about $3 million.
+  In September 2026 a faulty price feed set off 47 liquidations on Vesu in under two minutes, hitting
+  42 borrower wallets and seizing about $3.1 million of collateral. The
+  [oracle provider's own post-mortem](https://www.pragma.build/updates/vesu-incident) says those positions
+  would not have been liquidatable at the correct prices. Vesu later reported recovering 95% of what was
+  claimed, but the liquidations were not reversed.
 - **Fund tokens suit price-based lending badly.** A
   [2026 report by RedStone](https://www.redstone.finance/research/next-phase-rwa-stellar-2026/) puts tokenized
   assets on Stellar at $3.56 billion and says about 0.1% of that backs loans, while 83% of the value has no
