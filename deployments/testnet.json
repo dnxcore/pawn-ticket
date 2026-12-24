@@ -1,0 +1,14 @@
+{
+  "network": {
+    "name": "testnet",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "passphrase": "Test SDF Network ; September 2015",
+    "friendbotUrl": "https://friendbot.stellar.org",
+    "explorerUrl": "https://stellar.expert/explorer/testnet"
+  },
+  "pawnShop": "CDSGXUPWROCIFIPMOXJF5WUQNST3J545EGN6LXLYSLFCZTZG4U2CG533",
+  "priceLoanMock": "CCJYCL3X2VVL6CHUHRQAAEJOPAD422P5HUI3RM3XTFK4VF33PAG22OE6",
+  "faucetMock": "CD5J36QK5RLVXE7VYNZXXLE6AWFMRNPDG5UHOKOX2TCXEEYLJ7NCSXP2",
+  "fundToken": "CA3EL45B44ODDXIWUAF2H3N36EVNSFB2E7CF5J6TPDKWJAYQDFJ47WH5",
+  "cashToken": "CCLVGET5T33OE2FFT75Q2JFMNEAIGJAAAQKSV32YBLYYFGTNK5XAXXHW"
+}

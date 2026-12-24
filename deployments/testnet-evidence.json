@@ -1,0 +1,162 @@
+[
+  {
+    "story": "Forfeited loan",
+    "what": "Borrower pawns 1 token",
+    "hash": "0c25876202a8859a8b5d0b791291995fb03d6f8722d77941ef1573516896ec33"
+  },
+  {
+    "story": "Forfeited loan",
+    "what": "Lender offers $60 for 60 seconds, for a $2 fee",
+    "hash": "a98a42bc57495d6850a83b6ec201ae37c13d8538ca29dca04b49eeadf4688cf8"
+  },
+  {
+    "story": "Forfeited loan",
+    "what": "Borrower accepts",
+    "hash": "979edb844b8d7c513d1f70b99f0331733bd992a882c50c20758bab5a931616e0"
+  },
+  {
+    "story": "Side by side",
+    "what": "Price feed posts $100",
+    "hash": "8d8c570309b57fcb36e4823056f615faf717a83e7ff637707c50de93ce788221"
+  },
+  {
+    "story": "Side by side",
+    "what": "Lender puts $60 into the ordinary loan contract",
+    "hash": "6bb5c4848597d7cd0a43ebd3f05487ec2b510dcc8fd7878baea88ee1732d4ae1"
+  },
+  {
+    "story": "Side by side",
+    "what": "Borrower takes the ordinary loan",
+    "hash": "151a914aa811155896d869ad2789cc0a5e90613d8c82e1b7841731139777cfc0"
+  },
+  {
+    "story": "Side by side",
+    "what": "Borrower pawns the same amount of the token",
+    "hash": "042d814075e4a283cac9a6726d3563085c6a5aa980da9c4f357d45740fa70f02"
+  },
+  {
+    "story": "Side by side",
+    "what": "Lender offers $60 for 7 days, for a $2 fee",
+    "hash": "3bdf3369251dcc5048191c2e2086670fb2c705a34c866a5c14b105391bfa72ef"
+  },
+  {
+    "story": "Side by side",
+    "what": "Borrower accepts and gets the $60",
+    "hash": "8e7ba746224d66190b9982a4f3a96efadb379bb66ecb27fe5c937510181baab1"
+  },
+  {
+    "story": "Side by side",
+    "what": "Price feed posts $60",
+    "hash": "29960ec96fff2b70ee3705e5c4fd62f49c4f62ea21ee4f7badc61fa8806ca072"
+  },
+  {
+    "story": "Side by side",
+    "what": "Ordinary loan is closed out",
+    "hash": "9ca3b2d6821bdffc87eebd1ee4a893336815e1dea764f8ad696ab2a1b67988ac"
+  },
+  {
+    "story": "Side by side",
+    "what": "Price feed posts $100 again",
+    "hash": "89eda89dadc8241021c930395c043cbc528ebccb195553b43b2476e64dd24953"
+  },
+  {
+    "story": "Side by side",
+    "what": "Borrower repays the pawn loan",
+    "hash": "355473c561d343fed33a8fb8e2d769d2b254f205c1b71fa84021ee6dd6f01ca0"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Borrower pawns 1 token",
+    "hash": "5fd3a13f53638eb8915d17e2b62a3cde3677c095b726a83f9475ee8f44c4dc10"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Lender offers $60 for 604800 seconds, for a $2 fee",
+    "hash": "07c6ccc932d573fc56e4db1aaa05b354c240adfd806db45903b69462f8f83811"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Borrower accepts",
+    "hash": "2520a58171c3a5b6357d22101b7ca70c3ad921dafa837ccd8fcb196696a4c776"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Lender asks $61",
+    "hash": "3723fe32925f8c9f11a29d0cec6a85aaa48bc9624d3236ebe99dd6a4a3d3a005"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Buyer pays $61 and becomes the holder, in one transaction",
+    "hash": "50dae8c88c92c23ed40b6e4ff42d78b592b27fcaac8686a811bf1b2eec82192d"
+  },
+  {
+    "story": "Sold ticket",
+    "what": "Borrower repays $62 to the buyer",
+    "hash": "27eddceba77b1fe86086e4c198d46b58f13f931570509eae1b7567135ecb4ffc"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Borrower pawns 1 token",
+    "hash": "4e46c4bf9f2870ffaa35302b02087c7a2100c6044426d83f20909ca1ad3d0203"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Lender offers $60 for 604800 seconds, for a $2 fee",
+    "hash": "bd8f31765ccdc94440c7bde69443baf4b08f883e32349d2969cdd9f365435f99"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Borrower accepts",
+    "hash": "34759de8d79f07c7d4365c18170b88a296993483c25012acfd81e47ea211817d"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Lender empties their account",
+    "hash": "65c1c7ab978b9650b4d128aa2e481841189b398479aac26d35ea6e9c884771c2"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Lender removes their dollar trustline",
+    "hash": "3ba08ae16b41ff51d829e8d069708b4a703ea789a51bd3cf49da325685bf641d"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Borrower repays anyway and gets the token back",
+    "hash": "bcc438aa895847393c1e231df42235a6b2d405be99b162fe24908942b8080d6e"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Lender adds the trustline again",
+    "hash": "8c0e8a478eb04cb31103d2bbbebf7aa05ebbc9fe59b56067ac176e4e8fed0fc1"
+  },
+  {
+    "story": "Holder who refuses the money",
+    "what": "Lender collects the waiting $62",
+    "hash": "2827a5ad9ad778633518837f15bb56b0e731f8999b02759ec004bb9e43a9e0c8"
+  },
+  {
+    "story": "Everyone at once",
+    "what": "Pawn number 7 opened",
+    "hash": "06f65a46aa9f5d4b654c080992ed2e093d8443f116164028252716402354dd84"
+  },
+  {
+    "story": "Everyone at once",
+    "what": "Pawn number 6 opened",
+    "hash": "1a867691e3c97f91a7b723b7c87f0564fa684a3e9a274bab8e3a97c93f129284"
+  },
+  {
+    "story": "Everyone at once",
+    "what": "Pawn number 4 opened",
+    "hash": "508e2c1ab4ef04b6f93f7f1f4602afb455bb52a4b2c24a4ff599f7cb2e3859f5"
+  },
+  {
+    "story": "Everyone at once",
+    "what": "Pawn number 5 opened",
+    "hash": "2eb9f0e3630ee1fa61f5515b8f32f0e96eeed2e550a5f56c739c57fc95814f4a"
+  },
+  {
+    "story": "Forfeited loan",
+    "what": "Lender claims the token",
+    "hash": "454e155c84c9416d683e77ceabda722e87a94e4ada6cc42355a8cc8ea70028dd"
+  }
+]
